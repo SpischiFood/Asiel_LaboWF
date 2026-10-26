@@ -1,1 +1,74 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --ink: #20362c;
+  --muted: #66766a;
+  --forest: #245847;
+  --forest-dark: #183d31;
+  --sage: #e7eee5;
+  --cream: #f7f5ed;
+  --paper: #fffefa;
+  --line: #dce4d9;
+  --terra: #b8563f;
+  --terra-pale: #f8e6df;
+  --green-pale: #e5f2e8;
+  --shadow: 0 12px 32px rgb(32 54 44 / 8%);
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--cream);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 88% 4%, rgb(220 231 213 / 58%), transparent 28rem),
+    var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: var(--forest);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d68158;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: white;
+  background: var(--forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
