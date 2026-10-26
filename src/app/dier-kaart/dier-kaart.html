@@ -1,6 +1,8 @@
 <div>
-  <p>{{ dier().naam }}</p>
+  <a [routerLink]="['/dieren', dier().id]">{{ dier().naam }}</a>
   <p>{{ dier().soort }}</p>
   <p>{{ dier().leeftijd }}</p>
-  <p>Geplaats: {{ dier().geplaatst }}</p>
+  <p [class.geplaatst]="dier().geplaatst" [class.zoekt-een-thuis]="!dier().geplaatst">
+    {{ dier().geplaatst ? 'geplaatst' : 'zoekt een thuis' }}
+  </p>
 </div>

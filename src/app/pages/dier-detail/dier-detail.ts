@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
+import { DIEREN } from '../../dieren';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-dier-detail',
   styleUrl: './dier-detail.css',
   templateUrl: './dier-detail.html',
 })
-export class DierDetail {}
+export class DierDetail {
+  id = input.required<string>();
+  dier = computed(() => DIEREN.find((d) => d.id === Number(this.id())));
+}

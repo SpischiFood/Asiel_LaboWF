@@ -1,5 +1,37 @@
 <p>overzicht</p>
+<button routerLinkActive="actief" routerLink="/dieren" [queryParams]="{ soort: 'alle' }">
+  Alle
+</button>
+@for (soort of soorten; track $index) {
+  <button
+    routerLinkActive="actief"
+    routerLink="/dieren"
+    [queryParams]="{ soort: soort }"
+    queryParamsHandling="merge"
+  >
+    {{ soort }}
+  </button>
+}
+<button
+  routerLinkActive="actief"
+  routerLink="/dieren"
+  [queryParams]="{ geplaatst: 'ja' }"
+  queryParamsHandling="merge"
+>
+  geplaatst
+</button>
+<button
+  routerLinkActive="actief"
+  routerLink="/dieren"
+  [queryParams]="{ geplaatst: 'nee' }"
+  queryParamsHandling="merge"
+>
+  zoekt een thuis
+</button>
 
-@for (dier of Dieren; track $index) {
+<p>{{ filter().length }} van {{ Dieren.length }} dieren</p>
+@for (dier of filter(); track dier.id) {
   <app-dier-kaart [dier]="dier"></app-dier-kaart>
+} @empty {
+  <p>Das pech, dieren weg!.</p>
 }

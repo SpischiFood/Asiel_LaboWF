@@ -1,1 +1,17 @@
-<p>dier-detail works!</p>
+@if (dier(); as d) {
+  @if (d.id > 1) {
+    <a [routerLink]="['/dieren', d.id - 1]">Vorige dier</a>
+  }
+  @if (d.id < 20) {
+    <a [routerLink]="['/dieren', d.id + 1]">Volgende dier</a>
+  }
+
+  <h2>{{ d.naam }}</h2>
+  <p>{{ d.soort }}</p>
+  <p>{{ d.leeftijd }}</p>
+  <p>{{ d.geplaatst ? 'geplaatst' : 'zoekt een thuis' }}</p>
+  <p>{{ d.beschrijving }}</p>
+} @else {
+  <h2>Oeps, dat dier bestaat niet.</h2>
+  <a [routerLink]="['/dieren']">Keer terug naar het overzicht</a>
+}

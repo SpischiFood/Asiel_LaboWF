@@ -1,3 +1,12 @@
 div {
   background-color: bisque;
+  border: solid rgb(233, 118, 65) 0.5rem;
+  border-radius: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+}
+
+.zoekt-een-thuis {
+  background-color: rgb(211, 88, 51);
+  color: white;
 }
