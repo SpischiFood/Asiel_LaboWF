@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { DierKaart } from '../../dier-kaart/dier-kaart';
+import { DIEREN } from '../../dieren';
 
 @Component({
-  imports: [],
+  imports: [DierKaart],
   selector: 'app-overzicht',
   styleUrl: './overzicht.css',
   templateUrl: './overzicht.html',
 })
-export class Overzicht {}
+export class Overzicht {
+  Dieren = DIEREN;
+}

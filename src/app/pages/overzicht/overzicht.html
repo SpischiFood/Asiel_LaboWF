@@ -1,1 +1,5 @@
-<p>overzicht works!</p>
+<p>overzicht</p>
+
+@for (dier of Dieren; track $index) {
+  <app-dier-kaart [dier]="dier"></app-dier-kaart>
+}
