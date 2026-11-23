@@ -1,33 +1,35 @@
 <p>overzicht</p>
-<button routerLinkActive="actief" routerLink="/dieren" [queryParams]="{ soort: 'alle' }">
-  Alle
-</button>
-@for (soort of soorten; track $index) {
+<div class="filter-balk">
+  <button routerLinkActive="actief" routerLink="/dieren" [queryParams]="{ soort: 'alle' }">
+    Alle
+  </button>
+  @for (soort of soorten; track $index) {
+    <button
+      routerLinkActive="actief"
+      routerLink="/dieren"
+      [queryParams]="{ soort: soort }"
+      queryParamsHandling="merge"
+    >
+      {{ soort }}
+    </button>
+  }
   <button
     routerLinkActive="actief"
     routerLink="/dieren"
-    [queryParams]="{ soort: soort }"
+    [queryParams]="{ geplaatst: 'ja' }"
     queryParamsHandling="merge"
   >
-    {{ soort }}
+    geplaatst
   </button>
-}
-<button
-  routerLinkActive="actief"
-  routerLink="/dieren"
-  [queryParams]="{ geplaatst: 'ja' }"
-  queryParamsHandling="merge"
->
-  geplaatst
-</button>
-<button
-  routerLinkActive="actief"
-  routerLink="/dieren"
-  [queryParams]="{ geplaatst: 'nee' }"
-  queryParamsHandling="merge"
->
-  zoekt een thuis
-</button>
+  <button
+    routerLinkActive="actief"
+    routerLink="/dieren"
+    [queryParams]="{ geplaatst: 'nee' }"
+    queryParamsHandling="merge"
+  >
+    zoekt een thuis
+  </button>
+</div>
 
 <p>{{ filter().length }} van {{ Dieren.length }} dieren</p>
 @for (dier of filter(); track dier.id) {

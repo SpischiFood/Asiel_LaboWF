@@ -1,17 +1,22 @@
-@if (dier(); as d) {
-  @if (d.id > 1) {
-    <a [routerLink]="['/dieren', d.id - 1]">Vorige dier</a>
+<app-paneel titel="dier-info">
+  @if (dier(); as d) {
+    <ng-container acties>
+      @if (d.id > 1) {
+        <a [routerLink]="['/dieren', d.id - 1]">Vorige dier</a>
+      }
+      @if (d.id < 20) {
+        <a [routerLink]="['/dieren', d.id + 1]">Volgende dier</a>
+      }
+    </ng-container>
   }
-  @if (d.id < 20) {
-    <a [routerLink]="['/dieren', d.id + 1]">Volgende dier</a>
+  @if (dier(); as d) {
+    <h2>{{ d.naam }}</h2>
+    <p>{{ d.soort }}</p>
+    <p>{{ d.leeftijd }}</p>
+    <p>{{ d.geplaatst ? 'geplaatst' : 'zoekt een thuis' }}</p>
+    <p>{{ d.beschrijving }}</p>
+  } @else {
+    <h2>Oeps, dat dier bestaat niet.</h2>
+    <a [routerLink]="['/dieren']">Keer terug naar het overzicht</a>
   }
-
-  <h2>{{ d.naam }}</h2>
-  <p>{{ d.soort }}</p>
-  <p>{{ d.leeftijd }}</p>
-  <p>{{ d.geplaatst ? 'geplaatst' : 'zoekt een thuis' }}</p>
-  <p>{{ d.beschrijving }}</p>
-} @else {
-  <h2>Oeps, dat dier bestaat niet.</h2>
-  <a [routerLink]="['/dieren']">Keer terug naar het overzicht</a>
-}
+</app-paneel>

@@ -27,7 +27,11 @@ button,
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 650;
-  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 button:hover,
