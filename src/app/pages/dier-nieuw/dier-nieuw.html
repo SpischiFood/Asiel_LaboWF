@@ -1,0 +1,34 @@
+<form (submit)="bewaar($event)">
+  @let naam = form.naam();
+  <label for="naam">Naam</label>
+  <input id="naam" [formField]="form.naam" />
+  @if (naam.invalid()) {
+    <p class="fout">{{ naam.errors()[0].message }}</p>
+  }
+
+  @let soort = form.soort();
+  <label for="soort">Soort</label>
+  <select id="soort">
+    <option value="hond">Hond</option>
+    <option value="kat">Kat</option>
+    <option value="konijn">Konijn</option>
+  </select>
+  @if (soort.touched() && soort.invalid()) {
+    <p class="fout">{{ soort.errors()[0].message }}</p>
+  }
+
+  @let leeftijd = form.leeftijd();
+  <label for="leeftijd">Leeftijd</label>
+  <input id="leeftijd" type="number" [formField]="form.leeftijd" />
+  @if (leeftijd.touched() && leeftijd.invalid()) {
+    <p class="fout">{{ leeftijd.errors()[0].message }}</p>
+  }
+
+  @let beschrijving = form.beschrijving();
+  <label for="beschrijving">Beschrijving</label>
+  <textarea id="beschrijving">Een vrolijke beagle die graag wandelt en nog liever eet.</textarea>
+  @if (beschrijving.touched() && beschrijving.invalid()) {
+    <p class="fout">{{ beschrijving.errors()[0].message }}</p>
+  }
+  <button type="submit" [disabled]="form().invalid()">Bewaren</button>
+</form>
