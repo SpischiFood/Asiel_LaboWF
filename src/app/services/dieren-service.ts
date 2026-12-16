@@ -1,4 +1,4 @@
-import { Service, signal } from '@angular/core';
+import { Service, signal, computed } from '@angular/core';
 import { Dier, NieuwDier, Soort } from '../models/dier';
 
 @Service()
@@ -247,4 +247,14 @@ export class DierenService {
     };
     this._dieren.update((l) => [...l, bewerktDier]);
   }
+  private _favorieten = signal<number[]>([]);
+  favorieten = this._favorieten.asReadonly();
+  wisselFavoriet(id: number) {
+    if (this._favorieten().includes(id)) {
+      this._favorieten.update((l) => l.filter((favId) => favId !== id));
+    } else {
+      this._favorieten.update((l) => [...l, id]);
+    }
+  }
+  aantalFavorieten = computed;
 }

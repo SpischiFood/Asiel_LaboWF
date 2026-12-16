@@ -1,8 +1,17 @@
 <div>
   <a [routerLink]="['/dieren', dier().id]">{{ dier().naam }}</a>
   <p>{{ dier().soort }}</p>
-  <p>{{ dier().leeftijd }}</p>
+  <p>{{ dier().leeftijd }} jaar</p>
+  <p>{{ dier().kenmerken?.join(', ') }}</p>
   <p [class.geplaatst]="dier().geplaatst" [class.zoekt-een-thuis]="!dier().geplaatst">
     {{ dier().geplaatst ? 'geplaatst' : 'zoekt een thuis' }}
   </p>
+  <button
+    type="button"
+    [class.vol]="favoriet()"
+    [attr.aria-label]="'Favoriet ' + dier().naam"
+    (click)="favorietGewisseld.emit()"
+  >
+    {{ favoriet() ? '♥' : '♡' }}
+  </button>
 </div>

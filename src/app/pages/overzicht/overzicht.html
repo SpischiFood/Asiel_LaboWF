@@ -33,7 +33,11 @@
 
 <p>{{ filter().length }} van {{ Dieren.length }} dieren</p>
 @for (dier of filter(); track dier.id) {
-  <app-dier-kaart [dier]="dier"></app-dier-kaart>
+  <app-dier-kaart
+    [dier]="dier"
+    [favoriet]="this.service.favorieten().includes(dier.id)"
+    (favorietGewisseld)="wisselFavoriet(dier.id)"
+  ></app-dier-kaart>
 } @empty {
   <p>Das pech, dieren weg!.</p>
 }

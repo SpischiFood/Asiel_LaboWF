@@ -2,25 +2,25 @@
   @if (dier(); as d) {
     <ng-container acties>
       @if (d.id > 1) {
-        <a [routerLink]="['/dieren', d.id - 1]">Vorige dier</a>
+        <a class="dier-navigatie" [routerLink]="['/dieren', d.id - 1]">Vorige dier</a>
       }
       @if (d.id < 20) {
-        <a [routerLink]="['/dieren', d.id + 1]">Volgende dier</a>
+        <a class="dier-navigatie" [routerLink]="['/dieren', d.id + 1]">Volgende dier</a>
       }
     </ng-container>
   }
   @if (dier(); as d) {
     <h2>{{ d.naam }}</h2>
-    <p>Naam: {{ d.soort }}</p>
-    <p>Leeftijd: {{ d.leeftijd }}</p>
-    <p>{{ d.geplaatst ? 'geplaatst' : 'zoekt een thuis' }}</p>
-    <p>{{ d.beschrijving }}</p>
-    <p>Opgenomen op {{ d.opgenomenOp | date: 'fullDate' }}</p>
-    <p>Adoptiekost: {{ d.adoptiekost | currency }}</p>
-    <p>Chipcode: {{ d.chip | chip }}</p>
-    <p>Kenmerken: {{ d.kenmerken?.join(', ') }}</p>
+    <p class="dier-gegevens">Soort: {{ d.soort }}</p>
+    <p class="dier-gegevens">Leeftijd: {{ d.leeftijd }}</p>
+    <p class="dier-gegevens">{{ d.geplaatst ? 'geplaatst' : 'zoekt een thuis' }}</p>
+    <p class="dier-gegevens">{{ d.beschrijving }}</p>
+    <p class="dier-gegevens">Opgenomen op {{ d.opgenomenOp | date: 'fullDate' }}</p>
+    <p class="dier-gegevens">Adoptiekost: {{ d.adoptiekost | currency }}</p>
+    <p class="dier-gegevens">Chipcode: {{ d.chip | chip }}</p>
+    <p class="dier-gegevens">Kenmerken: {{ d.kenmerken?.join(', ') }}</p>
   } @else {
     <h2>Oeps, dat dier bestaat niet.</h2>
-    <a [routerLink]="['/dieren']">Keer terug naar het overzicht</a>
+    <a class="dier-navigatie" [routerLink]="['/dieren']">Keer terug naar het overzicht</a>
   }
 </app-paneel>
