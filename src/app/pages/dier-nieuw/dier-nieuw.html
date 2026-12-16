@@ -1,51 +1,57 @@
-<form (submit)="bewaar($event)">
-  @let naam = form.naam();
-  <label for="naam">Naam</label>
-  <input id="naam" [formField]="form.naam" />
-  @if (naam.invalid()) {
-    <p class="fout">{{ naam.errors()[0].message }}</p>
-  }
-
-  @let soort = form.soort();
-  <label for="soort">Soort</label>
-  <select id="soort">
-    <option value="hond">Hond</option>
-    <option value="kat">Kat</option>
-    <option value="konijn">Konijn</option>
-  </select>
-  @if (soort.touched() && soort.invalid()) {
-    <p class="fout">{{ soort.errors()[0].message }}</p>
-  }
-
-  @let leeftijd = form.leeftijd();
-  <label for="leeftijd">Leeftijd</label>
-  <input id="leeftijd" type="number" [formField]="form.leeftijd" />
-  @if (leeftijd.touched() && leeftijd.invalid()) {
-    <p class="fout">{{ leeftijd.errors()[0].message }}</p>
-  }
-
-  @let beschrijving = form.beschrijving();
-  <label for="beschrijving">Beschrijving</label>
-  <textarea id="beschrijving"></textarea>
-  @if (beschrijving.touched() && beschrijving.invalid()) {
-    <p class="fout">{{ beschrijving.errors()[0].message }}</p>
-  }
-
-  <fieldset>
-    <legend>Kenmerken</legend>
-    @for (sub of form.kenmerken; track $index; let i = $index) {
-      <div class="rij">
-        <input [formField]="sub" [attr.aria-label]="'Kenmerk ' + (i + 1)" />
-        @if (sub().touched() && sub().invalid()) {
-          <p class="fout">{{ sub().errors()[0]?.message }}</p>
-        }
-        <button type="button" (click)="verwijderKenmerk(i)">x</button>
-      </div>
-    } @empty {
-      <p>Nog geen kenmerken.</p>
+<div class="nieuw-dier-layout">
+  <form (submit)="bewaar($event)">
+    @let naam = form.naam();
+    <label for="naam">Naam</label>
+    <input id="naam" [formField]="form.naam" />
+    @if (naam.invalid()) {
+      <p class="fout">{{ naam.errors()[0].message }}</p>
     }
-    <button type="button" (click)="voegKenmerkToe()">Kenmerk toevoegen</button>
-  </fieldset>
 
-  <button type="submit" [disabled]="form().invalid()">Bewaren</button>
-</form>
+    @let soort = form.soort();
+    <label for="soort">Soort</label>
+    <select id="soort" [formField]="form.soort">
+      <option value="hond">Hond</option>
+      <option value="kat">Kat</option>
+      <option value="konijn">Konijn</option>
+    </select>
+    @if (soort.touched() && soort.invalid()) {
+      <p class="fout">{{ soort.errors()[0].message }}</p>
+    }
+
+    @let leeftijd = form.leeftijd();
+    <label for="leeftijd">Leeftijd</label>
+    <input id="leeftijd" type="number" [formField]="form.leeftijd" />
+    @if (leeftijd.touched() && leeftijd.invalid()) {
+      <p class="fout">{{ leeftijd.errors()[0].message }}</p>
+    }
+
+    @let beschrijving = form.beschrijving();
+    <label for="beschrijving">Beschrijving</label>
+    <textarea id="beschrijving" [formField]="form.beschrijving"></textarea>
+    @if (beschrijving.touched() && beschrijving.invalid()) {
+      <p class="fout">{{ beschrijving.errors()[0].message }}</p>
+    }
+
+    <fieldset class="kenmerken">
+      <legend>Kenmerken</legend>
+      @for (sub of form.kenmerken; track $index; let i = $index) {
+        <div class="kenmerk-rij">
+          <input [formField]="sub" [attr.aria-label]="'Kenmerk ' + (i + 1)" />
+          @if (sub().touched() && sub().invalid()) {
+            <p class="fout">{{ sub().errors()[0]?.message }}</p>
+          }
+          <button type="button" (click)="verwijderKenmerk(i)">x</button>
+        </div>
+      } @empty {
+        <p>Nog geen kenmerken.</p>
+      }
+      <button type="button" (click)="voegKenmerkToe()">Kenmerk toevoegen</button>
+    </fieldset>
+
+    <button type="submit" [disabled]="form().invalid()">Bewaren</button>
+  </form>
+
+  <app-paneel titel="Live voorbeeld">
+    <app-dier-kaart [dier]="voorbeeld()"></app-dier-kaart>
+  </app-paneel>
+</div>

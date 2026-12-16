@@ -11,10 +11,13 @@
   }
   @if (dier(); as d) {
     <h2>{{ d.naam }}</h2>
-    <p>{{ d.soort }}</p>
-    <p>{{ d.leeftijd }}</p>
+    <p>Naam: {{ d.soort }}</p>
+    <p>Leeftijd: {{ d.leeftijd }}</p>
     <p>{{ d.geplaatst ? 'geplaatst' : 'zoekt een thuis' }}</p>
     <p>{{ d.beschrijving }}</p>
+    <p>Opgenomen op {{ d.opgenomenOp | date: 'fullDate' }}</p>
+    <p>Adoptiekost: {{ d.adoptiekost | currency }}</p>
+    <p>Chipcode: {{ d.chip | chip }}</p>
   } @else {
     <h2>Oeps, dat dier bestaat niet.</h2>
     <a [routerLink]="['/dieren']">Keer terug naar het overzicht</a>

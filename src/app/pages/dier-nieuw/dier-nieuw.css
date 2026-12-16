@@ -71,3 +71,88 @@ button[type='submit']:disabled {
   color: #98432f;
   font-size: 0.9rem;
 }
+
+.kenmerken {
+  min-width: 0;
+  margin: 0.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--sage);
+}
+
+.kenmerken > legend {
+  padding: 0 0.4rem;
+  color: var(--forest-dark);
+  font-weight: 650;
+}
+
+.kenmerk-rij {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.kenmerk-rij > input {
+  min-width: 0;
+}
+
+.kenmerk-rij > .fout,
+.kenmerk-rij > .foutmelding {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #98432f;
+  font-size: 0.875rem;
+}
+
+.kenmerken button {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.kenmerken > button {
+  background: var(--forest);
+  color: white;
+}
+
+.kenmerken > button:hover {
+  background: var(--forest-dark);
+}
+
+.kenmerk-rij > button {
+  border-color: var(--line);
+  background: var(--paper);
+  color: #98432f;
+}
+
+.kenmerk-rij > button:hover {
+  background: var(--terra-pale);
+}
+
+.kenmerken button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+:host {
+  max-width: 1000px;
+}
+
+.nieuw-dier-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .nieuw-dier-layout {
+    grid-template-columns: 1fr;
+  }
+}
