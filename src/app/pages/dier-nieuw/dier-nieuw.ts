@@ -1,7 +1,7 @@
 import { Component, signal, inject } from '@angular/core';
 import { form, FormField, required, minLength, min, max, validate } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { Soort } from '../../dieren';
+import { DIEREN, Soort } from '../../dieren';
 
 interface NieuwDier {
   naam: string;
@@ -31,5 +31,18 @@ export class DierNieuw {
     min(dier.leeftijd, 0, { message: 'Een dier kan niet jonger dan 0 jaar zijn.' });
     max(dier.leeftijd, 25, { message: 'Een dier kan niet ouder dan 25 jaar zijn.' });
     minLength(dier.beschrijving, 10, { message: 'Minstens 10 tekens.' });
+    validate(dier.naam, (veld) =>
+      veld.value() && DIEREN.some((d) => d.naam.toLowerCase() === veld.value().toLowerCase())
+        ? { kind: 'duplicaat', message: 'Er is al een dier met die naam.' }
+        : undefined,
+    );
   });
+
+  bewaar(event: Event) {
+    event.preventDefault();
+    if (this.form().invalid()) return;
+
+    console.log('Nieuw dier', this.model());
+    this.router.navigate(['/']);
+  }
 }

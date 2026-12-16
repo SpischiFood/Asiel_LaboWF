@@ -26,7 +26,7 @@
 
   @let beschrijving = form.beschrijving();
   <label for="beschrijving">Beschrijving</label>
-  <textarea id="beschrijving">Een vrolijke beagle die graag wandelt en nog liever eet.</textarea>
+  <textarea id="beschrijving"></textarea>
   @if (beschrijving.touched() && beschrijving.invalid()) {
     <p class="fout">{{ beschrijving.errors()[0].message }}</p>
   }
