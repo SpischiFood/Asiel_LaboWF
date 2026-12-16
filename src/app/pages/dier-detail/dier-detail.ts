@@ -1,9 +1,9 @@
-import { Component, computed, input } from '@angular/core';
-import { DIEREN } from '../../dieren';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Paneel } from '../../components/paneel/paneel';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChipPipe } from '../../pipes/chip-pipe';
+import { DierenService } from '../../services/dieren-service';
 
 @Component({
   imports: [RouterLink, Paneel, DatePipe, CurrencyPipe, ChipPipe],
@@ -12,6 +12,7 @@ import { ChipPipe } from '../../pipes/chip-pipe';
   templateUrl: './dier-detail.html',
 })
 export class DierDetail {
+  private service = inject(DierenService);
   id = input.required<string>();
-  dier = computed(() => DIEREN.find((d) => d.id === Number(this.id())));
+  dier = computed(() => this.service.dieren().find((d) => d.id === Number(this.id())));
 }

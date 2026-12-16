@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { DIEREN } from './dieren';
 import { Overzicht } from './pages/overzicht/overzicht';
 import { DierDetail } from './pages/dier-detail/dier-detail';
 import { OverOns } from './pages/over-ons/over-ons';

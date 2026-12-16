@@ -10,9 +10,10 @@ import {
   applyEach,
 } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { DIEREN, Soort, Dier } from '../../dieren';
+import { Dier, Soort } from '../../models/dier';
 import { DierKaart } from '../../dier-kaart/dier-kaart';
 import { Paneel } from '../../components/paneel/paneel';
+import { DierenService } from '../../services/dieren-service';
 
 interface NieuwDier {
   naam: string;
@@ -29,6 +30,7 @@ interface NieuwDier {
   templateUrl: './dier-nieuw.html',
 })
 export class DierNieuw {
+  private service = inject(DierenService);
   private router = inject(Router);
   model = signal<NieuwDier>({
     naam: 'Rocky',
@@ -53,7 +55,8 @@ export class DierNieuw {
     max(dier.leeftijd, 25, { message: 'Een dier kan niet ouder dan 25 jaar zijn.' });
     minLength(dier.beschrijving, 10, { message: 'Minstens 10 tekens.' });
     validate(dier.naam, (veld) =>
-      veld.value() && DIEREN.some((d) => d.naam.toLowerCase() === veld.value().toLowerCase())
+      veld.value() &&
+      this.service.dieren().some((d) => d.naam.toLowerCase() === veld.value().toLowerCase())
         ? { kind: 'duplicaat', message: 'Er is al een dier met die naam.' }
         : undefined,
     );

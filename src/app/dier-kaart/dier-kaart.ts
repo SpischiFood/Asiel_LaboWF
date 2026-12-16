@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { Dier } from '../dieren';
 import { RouterLink } from '@angular/router';
+import { Dier } from '../models/dier';
 
 @Component({
   imports: [RouterLink],
