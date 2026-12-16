@@ -30,5 +30,22 @@
   @if (beschrijving.touched() && beschrijving.invalid()) {
     <p class="fout">{{ beschrijving.errors()[0].message }}</p>
   }
+
+  <fieldset>
+    <legend>Kenmerken</legend>
+    @for (sub of form.kenmerken; track $index; let i = $index) {
+      <div class="rij">
+        <input [formField]="sub" [attr.aria-label]="'Kenmerk ' + (i + 1)" />
+        @if (sub().touched() && sub().invalid()) {
+          <p class="fout">{{ sub().errors()[0]?.message }}</p>
+        }
+        <button type="button" (click)="verwijderKenmerk(i)">x</button>
+      </div>
+    } @empty {
+      <p>Nog geen kenmerken.</p>
+    }
+    <button type="button" (click)="voegKenmerkToe()">Kenmerk toevoegen</button>
+  </fieldset>
+
   <button type="submit" [disabled]="form().invalid()">Bewaren</button>
 </form>

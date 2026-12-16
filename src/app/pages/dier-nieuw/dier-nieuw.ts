@@ -1,5 +1,14 @@
 import { Component, signal, inject } from '@angular/core';
-import { form, FormField, required, minLength, min, max, validate } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  required,
+  minLength,
+  min,
+  max,
+  validate,
+  applyEach,
+} from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { DIEREN, Soort } from '../../dieren';
 
@@ -8,6 +17,7 @@ interface NieuwDier {
   soort: Soort;
   leeftijd: number;
   beschrijving: string;
+  kenmerken: string[];
 }
 
 @Component({
@@ -23,7 +33,16 @@ export class DierNieuw {
     soort: 'hond',
     leeftijd: 1,
     beschrijving: 'Een vrolijke beagle die graag wandelt en nog liever eet.',
+    kenmerken: [],
   });
+
+  voegKenmerkToe() {
+    this.model.update((m) => ({ ...m, kenmerken: [...m.kenmerken, ''] }));
+  }
+
+  verwijderKenmerk(i: number) {
+    this.model.update((m) => ({ ...m, kenmerken: m.kenmerken.filter((_, j) => j !== i) }));
+  }
 
   form = form(this.model, (dier) => {
     required(dier.naam, { message: 'Een dier heeft een naam nodig.' });
@@ -35,6 +54,9 @@ export class DierNieuw {
       veld.value() && DIEREN.some((d) => d.naam.toLowerCase() === veld.value().toLowerCase())
         ? { kind: 'duplicaat', message: 'Er is al een dier met die naam.' }
         : undefined,
+    );
+    applyEach(dier.kenmerken, (sub) =>
+      required(sub, { message: 'Een leeg kenmerk heeft geen zin.' }),
     );
   });
 
