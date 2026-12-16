@@ -10,18 +10,10 @@ import {
   applyEach,
 } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { Dier, Soort } from '../../models/dier';
+import { Dier, Soort, NieuwDier } from '../../models/dier';
 import { DierKaart } from '../../dier-kaart/dier-kaart';
 import { Paneel } from '../../components/paneel/paneel';
 import { DierenService } from '../../services/dieren-service';
-
-interface NieuwDier {
-  naam: string;
-  soort: Soort;
-  leeftijd: number;
-  beschrijving: string;
-  kenmerken: string[];
-}
 
 @Component({
   imports: [FormField, DierKaart, Paneel],
@@ -69,17 +61,12 @@ export class DierNieuw {
     event.preventDefault();
     if (this.form().invalid()) return;
 
-    console.log('Nieuw dier', this.model());
+    this.service.voegToe(this.model());
     this.router.navigate(['/']);
   }
 
   voorbeeld = computed<Dier>(() => {
     const { naam, soort, leeftijd, beschrijving } = this.model();
-    const adoptiekosten: Record<Soort, number> = {
-      hond: 180,
-      kat: 120,
-      konijn: 45,
-    };
     return {
       id: 0,
       naam,
@@ -89,7 +76,7 @@ export class DierNieuw {
       geplaatst: false,
       chip: '',
       opgenomenOp: new Date().toISOString().slice(0, 10),
-      adoptiekost: adoptiekosten[soort],
+      adoptiekost: 0,
     };
   });
 }

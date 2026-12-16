@@ -18,6 +18,7 @@
     <p>Opgenomen op {{ d.opgenomenOp | date: 'fullDate' }}</p>
     <p>Adoptiekost: {{ d.adoptiekost | currency }}</p>
     <p>Chipcode: {{ d.chip | chip }}</p>
+    <p>Kenmerken: {{ d.kenmerken?.join(', ') }}</p>
   } @else {
     <h2>Oeps, dat dier bestaat niet.</h2>
     <a [routerLink]="['/dieren']">Keer terug naar het overzicht</a>

@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { Dier } from '../models/dier';
+import { Dier, NieuwDier, Soort } from '../models/dier';
 
 @Service()
 export class DierenService {
@@ -226,4 +226,25 @@ export class DierenService {
     },
   ]);
   dieren = this._dieren.asReadonly();
+
+  voegToe(nieuw: NieuwDier) {
+    const adoptiekosten: Record<Soort, number> = {
+      hond: 180,
+      kat: 120,
+      konijn: 45,
+    };
+    const bewerktDier: Dier = {
+      id: Math.max(0, ...this._dieren().map((d) => d.id)) + 1,
+      naam: nieuw.naam,
+      soort: nieuw.soort,
+      leeftijd: nieuw.leeftijd,
+      geplaatst: false,
+      beschrijving: nieuw.beschrijving,
+      chip: '',
+      opgenomenOp: new Date().toISOString().slice(0, 10),
+      adoptiekost: adoptiekosten[nieuw.soort],
+      kenmerken: nieuw.kenmerken,
+    };
+    this._dieren.update((l) => [...l, bewerktDier]);
+  }
 }
