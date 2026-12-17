@@ -1,6 +1,8 @@
 import { DierNieuw } from '../pages/dier-nieuw/dier-nieuw';
 
-export type Soort = 'hond' | 'kat' | 'konijn';
+export const SOORTEN = ['hond', 'kat', 'konijn'] as const;
+
+export type Soort = (typeof SOORTEN)[number];
 
 export interface Dier {
   id: number;

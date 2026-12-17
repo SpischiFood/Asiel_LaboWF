@@ -256,5 +256,9 @@ export class DierenService {
       this._favorieten.update((l) => [...l, id]);
     }
   }
-  aantalFavorieten = computed;
+  aantalFavorieten = computed(() => this._favorieten().length);
+  aantalFavoZoekende = computed(() => {
+    const favo_dieren = this._dieren().filter((d) => this._favorieten().includes(d.id));
+    return favo_dieren.filter((d) => !d.geplaatst).length;
+  });
 }

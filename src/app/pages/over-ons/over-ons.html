@@ -1,8 +1,28 @@
 <app-paneel titel="Over-ons">
-  <p>
-    Welkom bij Asiel Kattarase! We vangen honden, katten en konijnen op en helpen hen een nieuwe
-    thuis te vinden.
-  </p>
+  <div>
+    <p>
+      Welkom bij Asiel Kattarase! We vangen honden, katten en konijnen op en helpen hen een nieuwe
+      thuis te vinden.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Soort</th>
+          <th scope="col">Aantal</th>
+          <th scope="col">Zoeken thuis</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (rij of overzichtPerSoort(); track rij.soort) {
+          <tr>
+            <td>{{ rij.soort }}</td>
+            <td>{{ rij.totaal }}</td>
+            <td>{{ rij.open }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </app-paneel>
 
 <app-paneel titel="Info-pagina">
