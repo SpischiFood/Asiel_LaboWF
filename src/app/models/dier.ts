@@ -5,7 +5,7 @@ export const SOORTEN = ['hond', 'kat', 'konijn'] as const;
 export type Soort = (typeof SOORTEN)[number];
 
 export interface Dier {
-  id: number;
+  id: string;
   naam: string;
   soort: Soort;
   leeftijd: number; // in jaar

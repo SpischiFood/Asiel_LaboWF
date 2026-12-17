@@ -68,7 +68,7 @@ export class DierNieuw {
   voorbeeld = computed<Dier>(() => {
     const { naam, soort, leeftijd, beschrijving } = this.model();
     return {
-      id: 0,
+      id: '0',
       naam,
       soort,
       leeftijd,

@@ -5,7 +5,7 @@ import { Dier, NieuwDier, Soort } from '../models/dier';
 export class DierenService {
   private _dieren = signal<Dier[]>([
     {
-      id: 1,
+      id: '1',
       naam: 'Bobby',
       soort: 'hond',
       leeftijd: 4,
@@ -16,7 +16,7 @@ export class DierenService {
       adoptiekost: 180,
     },
     {
-      id: 2,
+      id: '2',
       naam: 'Minoes',
       soort: 'kat',
       leeftijd: 2,
@@ -27,7 +27,7 @@ export class DierenService {
       adoptiekost: 120,
     },
     {
-      id: 3,
+      id: '3',
       naam: 'Flappie',
       soort: 'konijn',
       leeftijd: 1,
@@ -38,7 +38,7 @@ export class DierenService {
       adoptiekost: 45,
     },
     {
-      id: 4,
+      id: '4',
       naam: 'Rex',
       soort: 'hond',
       leeftijd: 7,
@@ -49,7 +49,7 @@ export class DierenService {
       adoptiekost: 180,
     },
     {
-      id: 5,
+      id: '5',
       naam: 'Luna',
       soort: 'kat',
       leeftijd: 5,
@@ -60,7 +60,7 @@ export class DierenService {
       adoptiekost: 120,
     },
     {
-      id: 6,
+      id: '6',
       naam: 'Snuffel',
       soort: 'konijn',
       leeftijd: 3,
@@ -71,7 +71,7 @@ export class DierenService {
       adoptiekost: 45,
     },
     {
-      id: 7,
+      id: '7',
       naam: 'Max',
       soort: 'hond',
       leeftijd: 2,
@@ -82,7 +82,7 @@ export class DierenService {
       adoptiekost: 220,
     },
     {
-      id: 8,
+      id: '8',
       naam: 'Tijger',
       soort: 'kat',
       leeftijd: 9,
@@ -93,7 +93,7 @@ export class DierenService {
       adoptiekost: 90,
     },
     {
-      id: 9,
+      id: '9',
       naam: 'Pluis',
       soort: 'konijn',
       leeftijd: 2,
@@ -104,7 +104,7 @@ export class DierenService {
       adoptiekost: 45,
     },
     {
-      id: 10,
+      id: '10',
       naam: 'Bella',
       soort: 'hond',
       leeftijd: 6,
@@ -115,7 +115,7 @@ export class DierenService {
       adoptiekost: 180,
     },
     {
-      id: 11,
+      id: '11',
       naam: 'Simba',
       soort: 'kat',
       leeftijd: 1,
@@ -126,7 +126,7 @@ export class DierenService {
       adoptiekost: 150,
     },
     {
-      id: 12,
+      id: '12',
       naam: 'Nero',
       soort: 'hond',
       leeftijd: 3,
@@ -137,7 +137,7 @@ export class DierenService {
       adoptiekost: 180,
     },
     {
-      id: 13,
+      id: '13',
       naam: 'Mimi',
       soort: 'kat',
       leeftijd: 4,
@@ -148,7 +148,7 @@ export class DierenService {
       adoptiekost: 120,
     },
     {
-      id: 14,
+      id: '14',
       naam: 'Stamper',
       soort: 'konijn',
       leeftijd: 4,
@@ -159,7 +159,7 @@ export class DierenService {
       adoptiekost: 45,
     },
     {
-      id: 15,
+      id: '15',
       naam: 'Tess',
       soort: 'hond',
       leeftijd: 10,
@@ -170,7 +170,7 @@ export class DierenService {
       adoptiekost: 60,
     },
     {
-      id: 16,
+      id: '16',
       naam: 'Pixel',
       soort: 'kat',
       leeftijd: 3,
@@ -181,7 +181,7 @@ export class DierenService {
       adoptiekost: 120,
     },
     {
-      id: 17,
+      id: '17',
       naam: 'Oscar',
       soort: 'hond',
       leeftijd: 1,
@@ -192,7 +192,7 @@ export class DierenService {
       adoptiekost: 220,
     },
     {
-      id: 18,
+      id: '18',
       naam: 'Nala',
       soort: 'kat',
       leeftijd: 7,
@@ -203,7 +203,7 @@ export class DierenService {
       adoptiekost: 120,
     },
     {
-      id: 19,
+      id: '19',
       naam: 'Wortel',
       soort: 'konijn',
       leeftijd: 1,
@@ -214,7 +214,7 @@ export class DierenService {
       adoptiekost: 45,
     },
     {
-      id: 20,
+      id: '20',
       naam: 'Dolly',
       soort: 'hond',
       leeftijd: 5,
@@ -234,7 +234,7 @@ export class DierenService {
       konijn: 45,
     };
     const bewerktDier: Dier = {
-      id: Math.max(0, ...this._dieren().map((d) => d.id)) + 1,
+      id: String(Math.max(0, ...this._dieren().map((d) => Number(d.id))) + 1),
       naam: nieuw.naam,
       soort: nieuw.soort,
       leeftijd: nieuw.leeftijd,
@@ -258,7 +258,7 @@ export class DierenService {
   }
   aantalFavorieten = computed(() => this._favorieten().length);
   aantalFavoZoekende = computed(() => {
-    const favo_dieren = this._dieren().filter((d) => this._favorieten().includes(d.id));
+    const favo_dieren = this._dieren().filter((d) => this._favorieten().includes(Number(d.id)));
     return favo_dieren.filter((d) => !d.geplaatst).length;
   });
 }

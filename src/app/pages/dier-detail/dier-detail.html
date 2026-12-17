@@ -1,11 +1,11 @@
 <app-paneel titel="dier-info">
   @if (dier(); as d) {
     <ng-container acties>
-      @if (d.id > 1) {
-        <a class="dier-navigatie" [routerLink]="['/dieren', d.id - 1]">Vorige dier</a>
+      @if (idAlsGetal() > 1) {
+        <a class="dier-navigatie" [routerLink]="['/dieren', idAlsGetal() - 1]">Vorige dier</a>
       }
-      @if (d.id < 20) {
-        <a class="dier-navigatie" [routerLink]="['/dieren', d.id + 1]">Volgende dier</a>
+      @if (idAlsGetal() < 20) {
+        <a class="dier-navigatie" [routerLink]="['/dieren', idAlsGetal() + 1]">Volgende dier</a>
       }
     </ng-container>
   }
