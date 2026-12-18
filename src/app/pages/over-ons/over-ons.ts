@@ -1,8 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Paneel } from '../../components/paneel/paneel';
 import { RouterLink } from '@angular/router';
 import { DierenService } from '../../services/dieren-service';
-import { SOORTEN } from '../../models/dier';
+import { SOORTEN, Soort, Dier } from '../../models/dier';
+import { httpResource } from '@angular/common/http';
+import { API } from '../../api';
 
 @Component({
   imports: [Paneel, RouterLink],
@@ -12,6 +14,25 @@ import { SOORTEN } from '../../models/dier';
 })
 export class OverOns {
   private service = inject(DierenService);
+  soorten = SOORTEN;
+
+  soort = signal<Soort>('hond');
+
+  kies(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    this.soort.set(select.value as Soort);
+  }
+
+  soortInfo = httpResource<Dier[]>(
+    () => ({
+      url: `${API}/dieren`,
+      params: {
+        soort: this.soort(),
+        geplaatst: false,
+      },
+    }),
+    { defaultValue: [] },
+  );
 
   overzichtPerSoort = computed(() => {
     const dieren = this.service.lijst();
