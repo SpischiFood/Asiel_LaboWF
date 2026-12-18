@@ -30,7 +30,7 @@ export class Overzicht {
       return soortKlopt && geplaatstKlopt;
     });
   });
-  wisselFavoriet(id: number) {
+  wisselFavoriet(id: string) {
     this.service.wisselFavoriet(id);
   }
 }

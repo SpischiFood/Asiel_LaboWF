@@ -247,9 +247,9 @@ export class DierenService {
     };
     this._dieren.update((l) => [...l, bewerktDier]);
   }
-  private _favorieten = signal<number[]>([]);
+  private _favorieten = signal<string[]>([]);
   favorieten = this._favorieten.asReadonly();
-  wisselFavoriet(id: number) {
+  wisselFavoriet(id: string) {
     if (this._favorieten().includes(id)) {
       this._favorieten.update((l) => l.filter((favId) => favId !== id));
     } else {
@@ -258,7 +258,7 @@ export class DierenService {
   }
   aantalFavorieten = computed(() => this._favorieten().length);
   aantalFavoZoekende = computed(() => {
-    const favo_dieren = this._dieren().filter((d) => this._favorieten().includes(Number(d.id)));
+    const favo_dieren = this._dieren().filter((d) => this._favorieten().includes(d.id));
     return favo_dieren.filter((d) => !d.geplaatst).length;
   });
 }
