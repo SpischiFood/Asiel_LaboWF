@@ -1,5 +1,5 @@
 <app-paneel titel="dier-info">
-  @if (dier(); as d) {
+  @if (dier.hasValue()) {
     <ng-container acties>
       @if (idAlsGetal() > 1) {
         <a class="dier-navigatie" [routerLink]="['/dieren', idAlsGetal() - 1]">Vorige dier</a>
@@ -9,7 +9,15 @@
       }
     </ng-container>
   }
-  @if (dier(); as d) {
+  @if (dier.isLoading()) {
+    <p class="status">Dieren laden...</p>
+  } @else if (dier.error()) {
+    <p class="fout">
+      De dieren konden niet geladen worden. Draait de API(<code>npm run api</code>)?
+    </p>
+    <p><button type="button" (click)="dier.reload()">Opnieuw proberen</button></p>
+  } @else if (dier.hasValue()) {
+    @let d = dier.value();
     <h2>{{ d.naam }}</h2>
     <p class="dier-gegevens">Soort: {{ d.soort }}</p>
     <p class="dier-gegevens">Leeftijd: {{ d.leeftijd }}</p>
