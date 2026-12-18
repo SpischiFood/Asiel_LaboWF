@@ -14,7 +14,7 @@ export class OverOns {
   private service = inject(DierenService);
 
   overzichtPerSoort = computed(() => {
-    const dieren = this.service.dieren();
+    const dieren = this.service.lijst();
     return SOORTEN.map((soort) => {
       return {
         soort: soort,

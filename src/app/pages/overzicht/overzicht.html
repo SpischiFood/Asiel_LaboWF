@@ -31,13 +31,21 @@
   </button>
 </div>
 
-<p>{{ filter().length }} van {{ Dieren.length }} dieren</p>
-@for (dier of filter(); track dier.id) {
-  <app-dier-kaart
-    [dier]="dier"
-    [favoriet]="this.service.favorieten().includes(dier.id)"
-    (favorietGewisseld)="wisselFavoriet(dier.id)"
-  ></app-dier-kaart>
-} @empty {
-  <p>Das pech, dieren weg!.</p>
+<p>{{ filter().length }} van {{ Dieren().length }} dieren</p>
+
+@if (this.service.dieren.isLoading()) {
+  <p class="status">Dieren laden...</p>
+} @else if (this.service.dieren.error()) {
+  <p class="fout">De dieren konden niet geladen worden. Draait de API(<code>npm run api</code>)?</p>
+  <p><button type="button" (click)="this.service.dieren.reload()">Opnieuw proberen</button></p>
+} @else {
+  @for (dier of filter(); track dier.id) {
+    <app-dier-kaart
+      [dier]="dier"
+      [favoriet]="this.service.favorieten().includes(dier.id)"
+      (favorietGewisseld)="wisselFavoriet(dier.id)"
+    ></app-dier-kaart>
+  } @empty {
+    <p>Das pech, dieren weg!.</p>
+  }
 }

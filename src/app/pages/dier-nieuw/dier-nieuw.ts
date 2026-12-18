@@ -48,7 +48,7 @@ export class DierNieuw {
     minLength(dier.beschrijving, 10, { message: 'Minstens 10 tekens.' });
     validate(dier.naam, (veld) =>
       veld.value() &&
-      this.service.dieren().some((d) => d.naam.toLowerCase() === veld.value().toLowerCase())
+      this.service.lijst().some((d) => d.naam.toLowerCase() === veld.value().toLowerCase())
         ? { kind: 'duplicaat', message: 'Er is al een dier met die naam.' }
         : undefined,
     );

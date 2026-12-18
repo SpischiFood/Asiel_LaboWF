@@ -11,14 +11,14 @@ import { DierenService } from '../../services/dieren-service';
 })
 export class Overzicht {
   private service = inject(DierenService);
-  Dieren = this.service.dieren();
+  Dieren = this.service.lijst;
   soort = input<string>();
   geplaatst = input<string>();
-  soorten = [...new Set(this.service.dieren().map((d) => d.soort))];
+  soorten = [...new Set(this.Dieren().map((d) => d.soort))];
   filter = computed(() => {
     const soortKeuze = this.soort() ?? 'alle';
     const geplaatstKeuze = this.geplaatst() ?? 'alle';
-    return this.service.dieren().filter((d) => {
+    return this.Dieren().filter((d) => {
       const soortKlopt = soortKeuze === d.soort || soortKeuze === 'alle';
       let geplaatstKlopt = true;
       if (geplaatstKeuze === 'ja') {

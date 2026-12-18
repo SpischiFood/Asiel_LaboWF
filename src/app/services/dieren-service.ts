@@ -1,231 +1,12 @@
 import { Service, signal, computed } from '@angular/core';
 import { Dier, NieuwDier, Soort } from '../models/dier';
+import { httpResource } from '@angular/common/http';
+import { API } from '../api';
 
 @Service()
 export class DierenService {
-  private _dieren = signal<Dier[]>([
-    {
-      id: '1',
-      naam: 'Bobby',
-      soort: 'hond',
-      leeftijd: 4,
-      geplaatst: false,
-      beschrijving: 'Een vrolijke beagle die graag wandelt en nog liever eet.',
-      chip: '981000012345671',
-      opgenomenOp: '2026-03-14',
-      adoptiekost: 180,
-    },
-    {
-      id: '2',
-      naam: 'Minoes',
-      soort: 'kat',
-      leeftijd: 2,
-      geplaatst: false,
-      beschrijving: 'Nieuwsgierige cyperse kat, houdt van vensterbanken en zon.',
-      chip: '981000012345672',
-      opgenomenOp: '2026-05-02',
-      adoptiekost: 120,
-    },
-    {
-      id: '3',
-      naam: 'Flappie',
-      soort: 'konijn',
-      leeftijd: 1,
-      geplaatst: true,
-      beschrijving: 'Hangoor met een zwak voor wortelloof.',
-      chip: '981000012345673',
-      opgenomenOp: '2026-01-20',
-      adoptiekost: 45,
-    },
-    {
-      id: '4',
-      naam: 'Rex',
-      soort: 'hond',
-      leeftijd: 7,
-      geplaatst: false,
-      beschrijving: "Rustige herder, goed met kinderen, kent de basiscommando's.",
-      chip: '981000012345674',
-      opgenomenOp: '2025-11-08',
-      adoptiekost: 180,
-    },
-    {
-      id: '5',
-      naam: 'Luna',
-      soort: 'kat',
-      leeftijd: 5,
-      geplaatst: true,
-      beschrijving: 'Zwarte kat met groene ogen. Kiest zelf wanneer ze geaaid wil worden.',
-      chip: '981000012345675',
-      opgenomenOp: '2026-02-11',
-      adoptiekost: 120,
-    },
-    {
-      id: '6',
-      naam: 'Snuffel',
-      soort: 'konijn',
-      leeftijd: 3,
-      geplaatst: false,
-      beschrijving: 'Zoekt een maatje; leeft het liefst met een tweede konijn.',
-      chip: '981000012345676',
-      opgenomenOp: '2026-04-30',
-      adoptiekost: 45,
-    },
-    {
-      id: '7',
-      naam: 'Max',
-      soort: 'hond',
-      leeftijd: 2,
-      geplaatst: false,
-      beschrijving: 'Energieke border collie. Niet voor een appartement.',
-      chip: '981000012345677',
-      opgenomenOp: '2026-06-05',
-      adoptiekost: 220,
-    },
-    {
-      id: '8',
-      naam: 'Tijger',
-      soort: 'kat',
-      leeftijd: 9,
-      geplaatst: false,
-      beschrijving: 'Oudere kater die een rustige thuis zoekt. Spint luid.',
-      chip: '981000012345678',
-      opgenomenOp: '2025-09-17',
-      adoptiekost: 90,
-    },
-    {
-      id: '9',
-      naam: 'Pluis',
-      soort: 'konijn',
-      leeftijd: 2,
-      geplaatst: false,
-      beschrijving: 'Witte dwergkonijn, tam en handzaam.',
-      chip: '981000012345679',
-      opgenomenOp: '2026-05-25',
-      adoptiekost: 45,
-    },
-    {
-      id: '10',
-      naam: 'Bella',
-      soort: 'hond',
-      leeftijd: 6,
-      geplaatst: true,
-      beschrijving: 'Labrador met een gouden karakter.',
-      chip: '981000012345680',
-      opgenomenOp: '2026-01-03',
-      adoptiekost: 180,
-    },
-    {
-      id: '11',
-      naam: 'Simba',
-      soort: 'kat',
-      leeftijd: 1,
-      geplaatst: false,
-      beschrijving: 'Rosse kitten, speels en al zindelijk.',
-      chip: '981000012345681',
-      opgenomenOp: '2026-07-12',
-      adoptiekost: 150,
-    },
-    {
-      id: '12',
-      naam: 'Nero',
-      soort: 'hond',
-      leeftijd: 3,
-      geplaatst: false,
-      beschrijving: 'Zwarte kruising, slim en leergierig.',
-      chip: '981000012345682',
-      opgenomenOp: '2026-03-28',
-      adoptiekost: 180,
-    },
-    {
-      id: '13',
-      naam: 'Mimi',
-      soort: 'kat',
-      leeftijd: 4,
-      geplaatst: false,
-      beschrijving: 'Aanhankelijke lapjeskat die graag op schoot ligt.',
-      chip: '981000012345683',
-      opgenomenOp: '2026-02-26',
-      adoptiekost: 120,
-    },
-    {
-      id: '14',
-      naam: 'Stamper',
-      soort: 'konijn',
-      leeftijd: 4,
-      geplaatst: true,
-      beschrijving: 'Groot grijs konijn met veel karakter.',
-      chip: '981000012345684',
-      opgenomenOp: '2025-12-15',
-      adoptiekost: 45,
-    },
-    {
-      id: '15',
-      naam: 'Tess',
-      soort: 'hond',
-      leeftijd: 10,
-      geplaatst: false,
-      beschrijving: 'Senior die nog graag korte wandelingen maakt.',
-      chip: '981000012345685',
-      opgenomenOp: '2025-10-01',
-      adoptiekost: 60,
-    },
-    {
-      id: '16',
-      naam: 'Pixel',
-      soort: 'kat',
-      leeftijd: 3,
-      geplaatst: false,
-      beschrijving: 'Grijze kater met witte pootjes. Kan alleen blijven.',
-      chip: '981000012345686',
-      opgenomenOp: '2026-04-09',
-      adoptiekost: 120,
-    },
-    {
-      id: '17',
-      naam: 'Oscar',
-      soort: 'hond',
-      leeftijd: 1,
-      geplaatst: false,
-      beschrijving: 'Jonge jack russell, veel energie, zoekt een actief gezin.',
-      chip: '981000012345687',
-      opgenomenOp: '2026-08-21',
-      adoptiekost: 220,
-    },
-    {
-      id: '18',
-      naam: 'Nala',
-      soort: 'kat',
-      leeftijd: 7,
-      geplaatst: true,
-      beschrijving: 'Siamese met blauwe ogen en een mening over alles.',
-      chip: '981000012345688',
-      opgenomenOp: '2026-01-29',
-      adoptiekost: 120,
-    },
-    {
-      id: '19',
-      naam: 'Wortel',
-      soort: 'konijn',
-      leeftijd: 1,
-      geplaatst: false,
-      beschrijving: 'Jong rood konijn, nog wat schuw.',
-      chip: '981000012345689',
-      opgenomenOp: '2026-09-03',
-      adoptiekost: 45,
-    },
-    {
-      id: '20',
-      naam: 'Dolly',
-      soort: 'hond',
-      leeftijd: 5,
-      geplaatst: false,
-      beschrijving: 'Teckel met korte pootjes en een groot hart.',
-      chip: '981000012345690',
-      opgenomenOp: '2026-06-18',
-      adoptiekost: 180,
-    },
-  ]);
-  dieren = this._dieren.asReadonly();
+  readonly dieren = httpResource<Dier[]>(() => `${API}/dieren`, { defaultValue: [] });
+  readonly lijst = computed(() => (this.dieren.hasValue() ? this.dieren.value() : []));
 
   voegToe(nieuw: NieuwDier) {
     const adoptiekosten: Record<Soort, number> = {
@@ -234,7 +15,7 @@ export class DierenService {
       konijn: 45,
     };
     const bewerktDier: Dier = {
-      id: String(Math.max(0, ...this._dieren().map((d) => Number(d.id))) + 1),
+      id: String(Math.max(0, ...this.lijst().map((d) => Number(d.id))) + 1),
       naam: nieuw.naam,
       soort: nieuw.soort,
       leeftijd: nieuw.leeftijd,
@@ -245,7 +26,7 @@ export class DierenService {
       adoptiekost: adoptiekosten[nieuw.soort],
       kenmerken: nieuw.kenmerken,
     };
-    this._dieren.update((l) => [...l, bewerktDier]);
+    this.dieren.value.update((l) => [...l, bewerktDier]);
   }
   private _favorieten = signal<string[]>([]);
   favorieten = this._favorieten.asReadonly();
@@ -258,7 +39,7 @@ export class DierenService {
   }
   aantalFavorieten = computed(() => this._favorieten().length);
   aantalFavoZoekende = computed(() => {
-    const favo_dieren = this._dieren().filter((d) => this._favorieten().includes(d.id));
+    const favo_dieren = this.lijst().filter((d) => this._favorieten().includes(d.id));
     return favo_dieren.filter((d) => !d.geplaatst).length;
   });
 }
