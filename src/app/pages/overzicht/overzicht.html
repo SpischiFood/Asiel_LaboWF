@@ -1,4 +1,5 @@
 <p>overzicht</p>
+<app-vernieuwd (vernieuwen)="dieren.reload()"></app-vernieuwd>
 <div class="filter-balk">
   <button routerLinkActive="actief" routerLink="/dieren" [queryParams]="{ soort: 'alle' }">
     Alle
@@ -31,13 +32,13 @@
   </button>
 </div>
 
-<p>{{ filter().length }} van {{ Dieren().length }} dieren</p>
+<p>{{ filter().length }} van {{ dierenLijst().length }} dieren</p>
 
-@if (this.service.dieren.isLoading()) {
+@if (dieren.isLoading()) {
   <p class="status">Dieren laden...</p>
-} @else if (this.service.dieren.error()) {
+} @else if (dieren.error()) {
   <p class="fout">De dieren konden niet geladen worden. Draait de API(<code>npm run api</code>)?</p>
-  <p><button type="button" (click)="this.service.dieren.reload()">Opnieuw proberen</button></p>
+  <p><button type="button" (click)="dieren.reload()">Opnieuw proberen</button></p>
 } @else {
   @for (dier of filter(); track dier.id) {
     <app-dier-kaart

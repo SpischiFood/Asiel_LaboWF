@@ -1,10 +1,13 @@
-import { Service, signal, computed } from '@angular/core';
+import { Service, signal, computed, effect } from '@angular/core';
 import { Dier, NieuwDier, Soort } from '../models/dier';
 import { httpResource } from '@angular/common/http';
 import { API } from '../api';
 
 @Service()
 export class DierenService {
+  constructor() {
+    effect(() => console.log('status:', this.dieren.status()));
+  }
   readonly dieren = httpResource<Dier[]>(() => `${API}/dieren`, { defaultValue: [] });
   readonly lijst = computed(() => (this.dieren.hasValue() ? this.dieren.value() : []));
 
